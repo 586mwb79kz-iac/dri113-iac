@@ -22,7 +22,7 @@ resource "azurerm_resource_group" "rg-sa" {
 }
 
 resource "azurerm_storage_account" "example" {
-  name                     = "timdemo123iac"
+  name                     = "timdemo123fdfk"
   resource_group_name      = azurerm_resource_group.rg-sa.name
   location                 = azurerm_resource_group.rg-sa.location
   account_tier             = "Standard"
