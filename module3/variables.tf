@@ -43,3 +43,8 @@ variable "nsg_rules" {
     { name = "allow_ssh", priority = 100, port = "22" },
   ]
 }
+
+variable "my_ip" {
+  description = "Min offentlige IP-adresse som får tilgang gjennom NSG"
+  type        = string
+}
