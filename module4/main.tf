@@ -11,8 +11,12 @@ provider "azurerm" {
   features {}
 }
 
+locals {
+  name_prefix = "${var.student_id}-${var.project}"
+}
+
 resource "azurerm_resource_group" "main" {
-  name     = "${var.project}-rg"
+  name     = "${local.name_prefix}-rg"
   location = var.location
 }
 
