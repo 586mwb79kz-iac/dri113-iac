@@ -68,7 +68,7 @@ jobs:
           subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
 
       - name: Terraform Init
-        run: terraform init -backend-config=backend.hcl -backend-config="key=modul7/dev/network.tfstate"
+        run: terraform init -backend-config=backend.hcl -backend-config="key=dev/network.tfstate"
 
       - name: Terraform Plan
         run: terraform plan -var-file=dev.tfvars -input=false
@@ -103,7 +103,7 @@ jobs:
           subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
 
       - name: Terraform Init
-        run: terraform init -backend-config=backend.hcl -backend-config="key=modul7/dev/network.tfstate" -input=false
+        run: terraform init -backend-config=backend.hcl -backend-config="key=dev/network.tfstate" -input=false
 
       - name: Terraform Apply
         run: terraform apply -var-file=dev.tfvars -auto-approve -input=false
@@ -138,7 +138,7 @@ jobs:
           subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
 
       - name: Terraform Init
-        run: terraform init -backend-config=backend.hcl -backend-config="key=modul7/prod/network.tfstate" -input=false
+        run: terraform init -backend-config=backend.hcl -backend-config="key=prod/network.tfstate" -input=false
 
       - name: Terraform Apply
         run: terraform apply -var-file=prod.tfvars -auto-approve -input=false
