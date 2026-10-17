@@ -1,0 +1,42 @@
+name: Modul 7 Terraform CI/CD
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "modul7/**"
+      - ".github/workflows/modul7.yml"
+
+  push:
+    branches: [main]
+    paths:
+      - "modul7/**"
+      - ".github/workflows/modul7.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Terraform Build
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: modul7
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+
+      - name: Terraform Format
+        run: terraform fmt -check -recursive
+
+      - name: Terraform Init
+        run: terraform init -backend=false
+
+      - name: Terraform Validate
+        run: terraform validate
