@@ -1,6 +1,7 @@
 name: Modul 7 Terraform CI/CD
 
 on:
+  workflow_dispatch:
   pull_request:
     branches: [main]
     paths:
@@ -106,3 +107,38 @@ jobs:
 
       - name: Terraform Apply
         run: terraform apply -var-file=dev.tfvars -auto-approve -input=false
+
+  apply-prod:
+    name: Terraform Apply Prod
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    environment: prod
+
+    concurrency:
+      group: modul7-prod-apply
+      cancel-in-progress: false
+
+    defaults:
+      run:
+        working-directory: modul7
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+
+      - name: Azure Login
+        uses: azure/login@v2
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Terraform Init
+        run: terraform init -backend-config=backend.hcl -backend-config="key=modul7/prod/network.tfstate" -input=false
+
+      - name: Terraform Apply
+        run: terraform apply -var-file=prod.tfvars -auto-approve -input=false
