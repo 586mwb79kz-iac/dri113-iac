@@ -52,3 +52,12 @@ terraform.rc
 # Modul 8 - environment configuration
 !/modul8/dev.tfvars
 !/modul8/prod.tfvars
+# Terraform plan files
+*tfplan*
+planout
+
+# Local secrets
+.env
+.env.*
+*.pem
+*.key

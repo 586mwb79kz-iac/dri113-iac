@@ -23,7 +23,7 @@ resource "azurerm_resource_group" "main" {
 }
 
 module "network" {
-  source              = "./modules/network"
+  source              = "git::https://github.com/586mwb79kz-iac/dri113-iac.git//modules/network?ref=network-v1.1.0"
   project             = var.project
   name_prefix         = local.name_prefix
   location            = var.location
