@@ -48,3 +48,7 @@ terraform.rc
 
 # macOS-systemfiler
 .DS_Store
+
+# Modul 8 - environment configuration
+!/modul8/dev.tfvars
+!/modul8/prod.tfvars
