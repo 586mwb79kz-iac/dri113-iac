@@ -1,3 +1,3 @@
-project    = "iac-dev"
-student_id = "danni92"
-location   = "norwayeast"
+kortnavn = "danni92"
+project  = "iac-dev"
+location = "norwayeast"
